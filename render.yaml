@@ -1,0 +1,25 @@
+
+services:
+  - type: worker
+    name: vortex-smm-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+
+    disk:
+      name: vortex-data
+      mountPath: /var/data
+      sizeGB: 1
+
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+
+      - key: OWNER_ID
+        sync: false
+
+      - key: OWNER_USERNAME
+        value: Tkgmama21
+
+      - key: DATABASE_PATH
+        value: /var/data/vortex.db
